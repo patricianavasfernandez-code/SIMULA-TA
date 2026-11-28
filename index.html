@@ -268,7 +268,7 @@ footer{font-size:11px;color:#8792a6;text-align:center;padding:17px}
       <section id="simulator" class="page">
     <div class="heading"><div><h2>Simulador de llamadas</h2><p>Habla o escribe con la persona usuaria. El texto de toda la conversación queda registrado.</p></div><span class="badge teal">Voz + texto</span></div>
     <div class="notice" style="margin-bottom:14px;background:linear-gradient(100deg,#fff4d9,#fff0ed);border-color:#f1d49d;color:#76511b"><b>⚠️ Aviso para el alumnado: para mantener una conversación fluida debes seguir el protocolo.</b><br>Preséntate, escucha sin interrumpir, pregunta para comprender qué ocurre, recoge los datos necesarios, valora la seguridad, activa los recursos adecuados, confirma que la persona ha entendido, acuerda el seguimiento y registra la intervención. No se trata de decir palabras sueltas ni de adivinar el motivo: cada pregunta debe tener sentido según lo que la persona va contando. Si la persona responde algo inesperado, adapta la siguiente pregunta y continúa el protocolo sin repetir frases mecánicamente. Si saltas pasos o no escuchas sus respuestas, la conversación puede bloquearse y la evaluación señalará actuaciones KO.</div>
-    <div class="panel"><div class="mode-panel"><div><label>Modalidad de la actividad</label><select id="trainingMode"><option value="guided">Práctica guiada · ver protocolo y objetivos</option><option value="assessment">Evaluación individual · protocolo oculto</option></select></div><div><label>Alumno/a teleoperador/a</label><input id="simOperator" readonly></div><div><label>Asistencia conversacional</label><div class="notice" id="aiStatus" style="margin:0">Asistente IA: pendiente de conexión. Se usará el modo de simulación de respaldo.</div></div></div><div class="actions"><button class="btn primary" onclick="startRandomCall()">☎ Recibir llamada entrante aleatoria</button><button class="btn teal" onclick="startOutgoingCall()">↗ Realizar llamada saliente</button><button class="btn ghost" onclick="resetConversation()">Limpiar conversación</button></div><p class="smalltext">El sistema elige una persona y un protocolo sin mostrar el motivo al alumnado. En la llamada saliente se seleccionará un seguimiento pendiente de la agenda o un perfil activo.</p></div>
+    <div class="panel"><div class="mode-panel"><div><label>Modalidad de la actividad</label><select id="trainingMode"><option value="guided">Práctica guiada · ver protocolo y objetivos</option><option value="assessment">Evaluación individual · protocolo oculto</option></select></div><div><label>Alumno/a teleoperador/a</label><input id="simOperator" readonly></div><div><label>Asistencia conversacional</label><div class="notice" id="aiStatus" style="margin:0">Asistente IA: pendiente de conexión. Se usará el modo de simulación de respaldo.</div></div></div><div class="actions"><button class="btn primary" onclick="startRandomCall()">☎ Recibir llamada entrante aleatoria</button><button class="btn teal" onclick="startOutgoingCall()">↗ Realizar llamada saliente</button><button class="btn ghost" onclick="resetConversation()">Limpiar conversación</button></div><p class="smalltext">Las llamadas entrantes y salientes tienen recorridos diferentes. En las entrantes, la persona usuaria inicia la llamada y explica progresivamente qué necesita. En las salientes, el alumno inicia la conversación, la persona usuaria contesta y el motivo se toma del tipo y objetivo de la agenda o de un caso saliente específico.</p></div>
     <div id="callArea" class="chat-grid hidden">
      <div class="persona-card"><div class="avatar" id="personaAvatar">FE</div><div><h3 id="personaName">Persona usuaria</h3><p id="personaSummary"></p><div class="persona-meta"><span id="personaAge"></span><span>Domicilio particular</span></div></div><div class="persona-meta"><span>Persona usuaria ficticia</span><span>Motivo por descubrir</span></div></div>
      <div>
@@ -283,7 +283,7 @@ footer{font-size:11px;color:#8792a6;text-align:center;padding:17px}
       <div class="protocol-box"><div class="notice" style="margin-bottom:12px">Recuerda: escucha la última respuesta antes de formular la siguiente pregunta. Una conversación natural sigue el hilo de lo que la persona cuenta y avanza por las fases del protocolo; no es una lista de preguntas inconexas.</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0" id="guidedProtocolHeading">📋 Objetivos de aprendizaje</h3><span class="badge amber" id="liveProgress">Pendiente de evaluar</span></div><p class="smalltext" id="assessmentProtocolNotice">En práctica guiada se muestran los objetivos. En evaluación individual, el protocolo y los criterios se ocultan hasta terminar la llamada.</p><div id="liveCriteria" class="criteria"></div><div id="scoreResult" class="hidden"></div></div>
      </div>
     </div>
-    <div id="noCall" class="panel"><h3>☎ Centro de atención preparado</h3><p class="muted">Pulsa «Recibir llamada aleatoria». Una persona usuaria llamará desde su domicilio y contará lo que le ocurre poco a poco. No conocerás de antemano el protocolo que debes aplicar.</p></div>
+    <div id="noCall" class="panel"><h3>☎ Centro de atención preparado</h3><p class="muted">Elige una llamada entrante o saliente. En las entrantes, la persona usuaria contactará con el centro. En las salientes, el alumno llamará a la persona usuaria y tendrá que iniciar, explicar el motivo y conducir el seguimiento.</p></div>
    </section>
 
    <section id="agenda" class="page">
@@ -514,7 +514,12 @@ const INTENTS={
  plan:/(program|agenda|seguimiento|volvere a llamar|volveremos a llamar|llamaremos|le llamare|le visit|coordinar|acordamos|le parece si|parte de averia)/,
  record:/(registro|anotar|anotado|expediente|informe|dejo constancia|voy a registrar|voy a anotar|quedara reflejado|tipificar|hare constar|lo reflejo|lo dejo comunicado)/,
  closing:/(gracias|hasta luego|que pase buen dia|cuidese|estamos aqui|puede volver a llamar|24 horas|adios)/,
- clarify:/(si he entendido|entonces.*(me dice|ocurre|esta)|por lo que me cuenta|me confirma|vamos a comprobar|para asegurarme de que)/
+ clarify:/(si he entendido|entonces.*(me dice|ocurre|esta)|por lo que me cuenta|me confirma|vamos a comprobar|para asegurarme de que)/,
+ outboundPurpose:/(el motivo de mi llamada|le llamo para|la llamo para|llamo para|le contacto para|queria recordarle|queria informarle|le llamamos para|me pongo en contacto para)/,
+ identityCheck:/(hablo con|tengo el gusto de hablar con|me confirma su nombre|me puede confirmar su identidad|podria decirme su nombre|es usted .*?)/,
+ availability:/(le viene bien|es buen momento|puede hablar|tiene un momento|le resulta comodo hablar|puede atenderme)/,
+ confirmUnderstanding:/(ha quedado claro|le ha quedado claro|se lo he explicado bien|me he explicado|tiene alguna duda|quiere que se lo repita|me confirma.*(hora|fecha|dia))/,
+ appointmentDetails:/(cita|actividad|fecha|hora|dia|lugar|direccion|centro|recordatorio|transporte)/
 };
 function norm(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?¡!.,;:]/g," ").replace(/\s+/g," ").trim()}
 function intentsIn(text){
@@ -550,6 +555,31 @@ const SCENARIOS=[
 let activeScenario=null,lastProfileId=null,lastScenarioKey=null,variantMemory={};
 function choose(list,key){let prev=variantMemory[key],opts=list.length>1?list.filter(x=>x!==prev):list,val=opts[Math.floor(Math.random()*opts.length)];variantMemory[key]=val;return val}
 function renderProfiles(){let q=($("profileSearch").value||"").toLowerCase(),g=$("profileGroup").value,st=$("profileStatus").value;let list=profiles.filter(p=>(st==="Todos"||(st==="Activos"?(p.status||"Activo")==="Activo":(p.status||"Activo")===st))&&(g==="todos"||p.segment===g)&&(p.name+" "+p.summary+" "+p.home).toLowerCase().includes(q));$("profileCountBadge").textContent=profiles.length+" perfiles · "+profiles.filter(p=>(p.status||"Activo")==="Activo").length+" activos";$("profileGrid").innerHTML=list.map((p,i)=>`<article class="profile-card"><div class="profile-top"><div class="avatar ${i%4===1?"coral":i%4===2?"gold":i%4===3?"green":""}">${esc(p.initials||p.name.slice(0,2).toUpperCase())}</div><div><h3>${esc(p.name)}, ${p.age} años</h3><span class="badge ${(p.status||"Activo")==="Activo"?"teal":"red"}">${esc(p.status||"Activo")}</span></div></div><p>${esc(p.summary)}</p><p><b>Vivienda:</b> ${esc(p.home||"Domicilio particular")}</p><div class="profile-foot"><span class="smalltext">Expediente ${p.custom?"personalizado":"de simulación"}</span><div class="actions" style="margin:0"><button class="btn ghost small" onclick="viewProfile(${p.id})">Ver ficha</button>${current?.role==="admin"&&((p.status||"Activo")==="Activo")?`<button class="btn coral small" onclick="quickOffboard(${p.id})">Dar de baja</button>`:""}</div></div></article>`).join("")||"<p>No hay perfiles con ese filtro.</p>"}
+
+const OUTGOING_SCENARIOS=[
+ {key:"out_reminder",title:"Llamada saliente · Recordatorio",openers:["¿Sí? Dígame, ¿quién llama?","Hola, ¿quién es?","¿Dígame? Ahora mismo puedo atenderle."],answers:{dateData:["Ah, sí, tenía algo pendiente para estos días, pero no recuerdo bien la hora.","Gracias por avisarme. ¿Me puede repetir cuándo era?"],availability:["Sí, en principio puedo organizarme para acudir.","A esa hora quizá me venga un poco justo. ¿Hay alguna alternativa?"],other:["Me viene bien que me lo recuerden, porque a veces se me pasan las fechas.","De acuerdo, lo voy a apuntar para que no se me olvide."]},criteria:[["Se identifica y comprueba con quién habla",["intro","identityCheck"]],["Explica el motivo de la llamada y el recordatorio",["outboundPurpose"]],["Comunica fecha, hora y lugar con claridad cuando corresponde",["appointmentDetails","confirmUnderstanding"]],["Comprueba disponibilidad y posibles necesidades de apoyo",["availability","clarify"]],["Resuelve dudas sin inventar información",["clarify","confirmUnderstanding"]],["Confirma que la persona ha comprendido el recordatorio",["confirmUnderstanding"]],["Registra la actuación y acuerda seguimiento si procede",["record","plan"]],["Se despide de forma cordial",["closing"]]]},
+ {key:"out_periodic",title:"Llamada saliente · Seguimiento periódico",openers:["¿Sí? ¿Quién llama?","Dígame, le escucho.","Hola, buenos días. ¿De parte de quién?"],answers:{health:["En general voy tirando, aunque estos días me he cansado algo más.","Estoy bien, no ha habido nada importante desde la última vez.","He tenido alguna dificultad para organizarme en casa, pero voy resolviéndolo."],alone:["Por las mañanas suelo estar sola; por la tarde viene mi hija algunos días.","Tengo una vecina que se pasa de vez en cuando."],community:["Últimamente salgo menos. Me cuesta arrancar si no tengo algo organizado.","Sigo yendo a la actividad del centro cuando me encuentro con ánimo."],other:["Me parece bien que llamen para saber cómo voy.","Hay una cosa que sí quería comentarles, ahora que me llaman."]},criteria:[["Se identifica y verifica a la persona usuaria",["intro","identityCheck"]],["Explica el objetivo del seguimiento periódico",["outboundPurpose"]],["Explora cómo se encuentra y escucha los cambios",["health","open","empathy"]],["Pregunta por apoyos, compañía o necesidades actuales cuando procede",["alone","contact","community"]],["Responde con empatía y aclara las preocupaciones",["empathy","clarify"]],["Acuerda actuaciones o una próxima llamada",["plan"]],["Registra la información relevante",["record"]],["Cierra la conversación cordialmente",["closing"]]]},
+ {key:"out_return",title:"Llamada saliente · Control de regreso",openers:["¿Sí? ¿Quién es?","Hola, dígame.","¿Quién llama, por favor?"],answers:{returnData:["Sí, ya he regresado a casa esta mañana.","Todavía no he vuelto; llegaré mañana por la tarde.","He vuelto ayer, pero aún no he comprobado el aparato."],technical:["El terminal está encendido, aunque no he probado el botón.","La medalla la tengo conmigo y parece que funciona.","No estoy segura de si el dispositivo está conectado correctamente."],contact:["El teléfono de contacto sigue siendo el mismo.","Ha cambiado el número de mi hija; se lo puedo facilitar si hace falta."],other:["Gracias por llamar. No sabía si tenía que avisar al servicio al regresar.","Me viene bien que comprueben que está todo correcto."]},criteria:[["Se identifica y verifica con quién habla",["intro","identityCheck"]],["Explica que llama para confirmar el regreso",["outboundPurpose","dateData"]],["Comprueba si la persona ha regresado y cuándo",["returnData"]],["Verifica disponibilidad del terminal y dispositivo",["technical","returnData"]],["Actualiza cambios de contacto o circunstancias si procede",["contact","dateData"]],["Explica cómo comunicar futuras ausencias o incidencias",["absenceReminder","clarify"]],["Registra el regreso y acuerda seguimiento si es necesario",["record","plan"]],["Finaliza de forma cordial",["closing"]]]},
+ {key:"out_incident",title:"Llamada saliente · Seguimiento de incidencia",openers:["¿Sí? ¿Quién llama?","Hola, dígame.","¿De parte de quién?"],answers:{technical:["El aparato volvió a funcionar después de reiniciarlo, pero no sé si quedó solucionado del todo.","La avería sigue igual; nadie ha venido todavía.","Ayer me llamaron para decirme que lo revisarían y quería saber si hay novedades."],health:["Después del susto me encuentro más tranquila.","Sigo preocupada porque el problema me ha complicado bastante el día."],empathy:["Gracias por interesarse. Se agradece que hagan seguimiento.","Me quedé algo intranquila porque no sabía si volvería a ocurrir."],other:["Quería saber si ya se ha cerrado la incidencia.","Todavía necesito que me expliquen qué va a pasar ahora."]},criteria:[["Se identifica y comprueba la identidad",["intro","identityCheck"]],["Explica el motivo y la incidencia que desea revisar",["outboundPurpose","technical"]],["Comprueba si la incidencia está resuelta",["technical","clarify"]],["Valora las consecuencias y necesidades actuales de la persona",["health","open","empathy"]],["Informa de los pasos siguientes sin prometer actuaciones no confirmadas",["plan","clarify"]],["Comprueba que la persona sabe cómo actuar si reaparece el problema",["clarify","absenceReminder"]],["Registra el resultado y la actuación pendiente",["record","plan"]],["Cierra de manera adecuada",["closing"]]]},
+ {key:"out_advice",title:"Llamada saliente · Asesoramiento",openers:["¿Sí? Dígame.","Hola, ¿quién llama?","¿Puedo saber de parte de quién es?"],answers:{technical:["Me cuesta recordar cuándo tengo que pulsar la medalla y cuándo debo llamar por teléfono.","No sé si tengo que llevar siempre el dispositivo conmigo, incluso cuando estoy en casa.","A veces no oigo bien el terminal cuando suena."],clarify:["Creo que lo he entendido, pero ¿me lo puede explicar con otras palabras?","Entonces, ¿qué tendría que hacer primero si necesito ayuda?"],other:["Me alegro de que me lo expliquen, porque tenía esa duda desde hace tiempo.","De acuerdo, voy a intentarlo como me indica."]},criteria:[["Se identifica y verifica a la persona usuaria",["intro","identityCheck"]],["Explica el motivo de la llamada de asesoramiento",["outboundPurpose"]],["Identifica la duda o necesidad concreta",["open","clarify","technical"]],["Ofrece información clara y ajustada al servicio",["technical","clarify"]],["Comprueba que la persona ha comprendido la explicación",["confirmUnderstanding","clarify"]],["Comprueba si necesita otra aclaración",["confirmUnderstanding","open"]],["Registra la consulta y el asesoramiento ofrecido",["record"]],["Finaliza cordialmente",["closing"]]]},
+ {key:"out_oneoff",title:"Llamada saliente · Llamada puntual",openers:["¿Sí? ¿Quién llama?","Dígame, le escucho.","Hola, buenos días. ¿De parte de quién?"],answers:{open:["Sí, dígame, ¿qué necesitaba comunicarme?","Ahora puedo hablar, cuénteme.","Me ha sorprendido la llamada. ¿Ha ocurrido algo?"],other:["De acuerdo, gracias por avisarme.","No sabía que tenían que ponerse en contacto conmigo.","Tengo una pequeña duda sobre lo que me comenta."]},criteria:[["Se identifica y confirma con quién habla",["intro","identityCheck"]],["Explica el motivo concreto de la llamada",["outboundPurpose"]],["Comprueba que es un momento adecuado para hablar",["availability"]],["Trata el asunto concreto sin desviarse ni inventar datos",["open","clarify"]],["Comprueba dudas y comprensión",["confirmUnderstanding","clarify"]],["Acuerda la actuación o el seguimiento necesario",["plan"]],["Registra la llamada",["record"]],["Cierra correctamente",["closing"]]]}
+];
+function pickOutgoingScenario(agendaItem=null){
+ const type=norm(agendaItem?.type||"");
+ let key="";
+ if(type.includes("recordatorio"))key="out_reminder";
+ else if(type.includes("seguimiento periodico"))key="out_periodic";
+ else if(type.includes("control de regreso"))key="out_return";
+ else if(type.includes("seguimiento de incidencia")||type.includes("seguimiento tras emergencia")||type.includes("comprobacion de averia"))key="out_incident";
+ else if(type.includes("asesoramiento"))key="out_advice";
+ else if(type.includes("llamada puntual"))key="out_oneoff";
+ const pool=OUTGOING_SCENARIOS;
+ const available=key?pool.filter(x=>x.key===key):pool.filter(x=>x.key!==lastScenarioKey);
+ const base=available[Math.floor(Math.random()*available.length)]||pool[0];
+ lastScenarioKey=base.key;
+ return {...base,agendaType:agendaItem?.type||"Práctica saliente aleatoria",agendaReason:agendaItem?.reason||""};
+}
+
 function pickScenario(){let ss=SCENARIOS.filter(x=>x.key!==lastScenarioKey);let sc=ss[Math.floor(Math.random()*ss.length)]||SCENARIOS[0];lastScenarioKey=sc.key;return sc}
 function prepareCall(p,sc,direction,agendaItem=null){
  stopMic();activeProfile=p;activeScenario=sc;activeDirection=direction;activeAgendaItem=agendaItem;lastProfileId=p.id;transcript=[];callRunning=true;aiAvailable=true;activeCallStartedAt=Date.now();
@@ -564,7 +594,18 @@ function prepareCall(p,sc,direction,agendaItem=null){
  addMessage("system",direction==="Entrante"?"Llamada entrante conectada. Escucha a la persona y averigua qué necesita.":"Llamada saliente iniciada. La persona usuaria contesta. Realiza el saludo, explica el motivo del seguimiento y adapta la conversación.");
 }
 function startRandomCall(){let pp=profiles.filter(p=>(p.status||"Activo")==="Activo"&&p.id!==lastProfileId);if(!pp.length)pp=profiles.filter(p=>(p.status||"Activo")==="Activo");let p=pp[Math.floor(Math.random()*pp.length)]||profiles[0];let sc=pickScenario();prepareCall(p,sc,"Entrante");let opener=choose(sc.openers,"opener-"+sc.key);addMessage("persona",opener);lastPersonaText=opener;if(speechOn)speak(opener)}
-function startOutgoingCall(){let pending=agenda.filter(a=>a.status==="Pendiente").sort((a,b)=>a.when.localeCompare(b.when));let a=pending[0]||null;let p=a?profiles.find(x=>Number(x.id)===Number(a.profileId)):null;if(!p){let pp=profiles.filter(x=>(x.status||"Activo")==="Activo");p=pp[Math.floor(Math.random()*pp.length)]||profiles[0]}if(!p){alert("No hay personas usuarias activas.");return}let sc=pickScenario();prepareCall(p,sc,"Saliente",a);let intro=`Buenos días/tardes, soy ${current.name} del servicio de teleasistencia. Le llamo para realizar un seguimiento y comprobar cómo se encuentra. ¿Es un buen momento para hablar?`;addMessage("student",intro);updateLiveScore();requestPersonaReply()}
+function startOutgoingCall(){
+ const pending=agenda.filter(a=>a.status==="Pendiente").sort((a,b)=>a.when.localeCompare(b.when));
+ const scheduled=pending.map(a=>({a,p:profiles.find(x=>Number(x.id)===Number(a.profileId))})).find(x=>x.p&&(x.p.status||"Activo")==="Activo");
+ let a=scheduled?.a||null;
+ let p=scheduled?.p||null;
+ if(!p){const pp=profiles.filter(x=>(x.status||"Activo")==="Activo");p=pp[Math.floor(Math.random()*pp.length)]||profiles[0];}
+ if(!p){alert("No hay personas usuarias activas.");return;}
+ const sc=pickOutgoingScenario(a);
+ prepareCall(p,sc,"Saliente",a);
+ updateLiveScore();
+ requestPersonaReply();
+}
 
 function launchProfile(){show("simulator");startRandomCall()}
 function addMessage(who,text){let msg=document.createElement("div");msg.className="msg "+who;msg.textContent=text;let t=document.createElement("time");t.textContent=new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});msg.appendChild(t);$("chatLog").appendChild(msg);$("chatLog").scrollTop=$("chatLog").scrollHeight;if(who!=="system")transcript.push({who,text,at:new Date().toISOString()})}
@@ -572,21 +613,32 @@ function detectIntent(text){let found=intentsIn(text),priority=["emergency","pol
 function replyFor(p,text){let intent=detectIntent(text),a=activeScenario.answers||{},map={open:"open",health:"health",mobility:"mobility",location:"safety",safety:"safety",alone:"alone",contact:"contact",emergency:"emergency",police:"emergency",technical:"technical",techEscalation:"technical",empathy:"empathy",community:"community",dateData:"dateData",returnData:"returnData",orientation:"orientation",identity:"identity",stay:"stay",plan:"other",record:"other",closing:"other",clarify:"other",intro:"greeting"};let key=map[intent]||"other",fallback={greeting:[`Sí, dígame, soy ${p.name}. ¿Qué ocurre?`,`Hola, sí, le escucho. Me he quedado un poco preocupada.`,`Buenas, aquí estoy. ¿Me puede ayudar?`],open:a.open||["Pues ha pasado hace un momento y todavía estoy un poco nerviosa.","No sé muy bien cómo explicarlo; por eso he llamado.","A ver si me puede ayudar a aclararme."],health:a.health||["Me encuentro algo rara, la verdad.","Hay una molestia que me preocupa.","No sé si será importante, pero no me siento como siempre."],safety:a.safety||["Estoy en casa, pero me preocupa lo que está pasando.","Ahora mismo estoy intentando estar tranquila.","No sé muy bien qué hacer."],alone:a.alone||["Sí, estoy sola ahora mismo.","Hay alguien en casa, pero no está conmigo.","No tengo a nadie cerca en este momento."],contact:a.contact||["Podrían avisar a alguien de confianza, si hace falta.","Tengo a una persona anotada como contacto.","Mi familiar podría ayudar si se lo comunican."],emergency:a.emergency||["Sí, creo que necesito que venga alguien.","Me estoy asustando un poco; prefiero que pidan ayuda.","Por favor, no me deje sola con esto."],empathy:a.empathy||["Gracias por hablarme con calma, estaba bastante nerviosa.","Me tranquiliza que me escuche.","Sí, eso me ayuda un poco."],other:["Sí, entiendo lo que me dice. ¿Y ahora qué hacemos?","Vale, eso me parece bien. ¿Me explica un poco más?","De acuerdo, gracias por aclarármelo.","Pues no lo había pensado. Me deja algo más tranquila.","Perdone, estoy nerviosa y me cuesta seguirle. ¿Me lo puede explicar de otra manera?"]};let choices=a[key]||fallback[key]||fallback.other;let reply=choose(choices,"reply-"+activeScenario.key+"-"+key);if(intent==="open"&&Math.random()<.22)reply+=" "+choose(["No quería dejar pasar más tiempo antes de avisar.","Por eso he decidido llamar.","No sabía si debía preocuparme, pero prefería consultarlo."],"tail-"+activeScenario.key);return reply}
 async function requestPersonaReply(){
  if(!callRunning||!activeProfile||!activeScenario)return;
- let reply="";
- if(aiAvailable&&supabaseClient){
-  try{
-   const {data}=await invokeAIAssistant({action:"persona",direction:activeDirection,
-    profile:{name:activeProfile.name,age:activeProfile.age,segment:activeProfile.segment,summary:activeProfile.summary,health:activeProfile.health,home:activeProfile.home,contact:activeProfile.contact,extra:activeProfile.extra||{}},
-    scenario:{key:activeScenario.key,title:activeScenario.title,answers:activeScenario.answers||{},openers:activeScenario.openers||[]},
-    agenda:activeAgendaItem?{type:activeAgendaItem.type,reason:activeAgendaItem.reason}:null,
-    history:transcript.filter(m=>m.who!=="system").slice(-18).map(m=>({speaker:m.who==="student"?"teleoperador":"persona usuaria",text:m.text}))
-   });
-   reply=String(data.reply||"").trim();if(!reply)throw new Error("La IA no ha devuelto una respuesta.");
-   $("aiStatus").textContent="Asistente IA conectado: conversación contextual.";
-  }catch(err){aiAvailable=false;$("aiStatus").textContent="Asistente IA no disponible en esta llamada; el diálogo de respaldo es limitado. "+(err.message||"");}
+ if(!supabaseClient){
+  $("aiStatus").textContent="Asistente IA no disponible: no hay conexión con Supabase.";
+  addMessage("system","La llamada se pausa porque no se puede conectar con la IA. No se mostrarán respuestas prefabricadas.");
+  return;
  }
- if(!reply){const last=transcript.filter(m=>m.who==="student").slice(-1)[0]?.text||"";reply=replyFor(activeProfile,last);}
- if(!callRunning)return;addMessage("persona",reply);lastPersonaText=reply;if(speechOn)speak(reply);updateLiveScore();
+ $("aiStatus").textContent="Consultando a la persona usuaria…";
+ try{
+  const {data}=await invokeAIAssistant({action:"persona",direction:activeDirection,
+   profile:{name:activeProfile.name,age:activeProfile.age,segment:activeProfile.segment,summary:activeProfile.summary,health:activeProfile.health,home:activeProfile.home,contact:activeProfile.contact,extra:activeProfile.extra||{}},
+   scenario:{key:activeScenario.key,title:activeScenario.title,answers:activeScenario.answers||{},openers:activeScenario.openers||[],agendaType:activeScenario.agendaType||null,agendaReason:activeScenario.agendaReason||null},
+   agenda:activeAgendaItem?{type:activeAgendaItem.type,reason:activeAgendaItem.reason}:null,
+   history:transcript.filter(m=>m.who!=="system").slice(-18).map(m=>({speaker:m.who==="student"?"teleoperador":"persona usuaria",text:m.text}))
+  });
+  const reply=String(data?.reply||"").trim();
+  if(!reply)throw new Error("La IA no ha devuelto una respuesta.");
+  if(!callRunning)return;
+  aiAvailable=true;
+  $("aiStatus").textContent="Asistente IA conectado: conversación contextual.";
+  addMessage("persona",reply);lastPersonaText=reply;
+  if(speechOn)speak(reply);
+  updateLiveScore();
+ }catch(err){
+  const detail=String(err?.message||err||"Error desconocido");
+  $("aiStatus").textContent="Error de respuesta de IA: "+detail;
+  addMessage("system","No se ha recibido respuesta de Gemini. La simulación se detiene aquí para no sustituir a la persona usuaria por frases automáticas. Revisa el estado de la IA antes de continuar o finaliza la llamada para revisión docente.");
+ }
 }
 function sendText(){if(!callRunning||!activeProfile){alert("Primero inicia una llamada entrante o saliente.");return}let v=$("chatInput").value.trim();if(!v)return;$("chatInput").value="";addMessage("student",v);updateLiveScore();requestPersonaReply()}
 function chatKey(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendText()}}
@@ -638,7 +690,7 @@ function repeatSameScenario(){
  const p=activeProfile,sc=activeScenario,d=activeDirection,a=activeAgendaItem;
  prepareCall(p,sc,d,a);
  if(d==="Entrante"){const opener=choose(sc.openers,"opener-"+sc.key);addMessage("persona",opener);lastPersonaText=opener;if(speechOn)speak(opener);}
- else{const intro=`Buenos días/tardes, soy ${current.name} del servicio de teleasistencia. Le llamo para realizar un seguimiento y comprobar cómo se encuentra. ¿Es un buen momento para hablar?`;addMessage("student",intro);requestPersonaReply();}
+ else{requestPersonaReply();}
 }
 function resetConversation(){stopMic();callRunning=false;activeScenario=null;activeProfile=null;activeAgendaItem=null;transcript=[];$("trainingMode").disabled=false;$("callArea").classList.add("hidden");$("noCall").classList.remove("hidden");$("chatLog").innerHTML='<div class="msg system">Pulsa «Recibir llamada entrante aleatoria» para iniciar otro caso.</div>';$("scoreResult").classList.add("hidden");}
 function saveProfiles(){extraProfiles=profiles.filter(p=>p.custom);profileStatuses=Object.fromEntries(profiles.filter(p=>(p.status||"Activo")!=="Activo").map(p=>[p.id,p.status]));refreshStats()}

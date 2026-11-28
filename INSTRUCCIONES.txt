@@ -1,0 +1,21 @@
+SIMULA TA — ACTUALIZACIÓN DEL MÓDULO DE LLAMADAS SALIENTES
+
+Esta actualización sustituye el archivo index.html de la raíz del repositorio SIMULA-TA.
+
+Incluye:
+- Seis escenarios salientes independientes: recordatorio, seguimiento periódico, control de regreso, seguimiento de incidencia, asesoramiento y llamada puntual.
+- Selección del escenario según el tipo de llamada de la agenda y transmisión del motivo como contexto interno.
+- La persona usuaria descuelga primero; el alumno debe iniciar la conversación, identificarse, comprobar la identidad de la persona y explicar el motivo.
+- Criterios de evaluación específicos para llamadas salientes.
+- Si Gemini no responde, se pausa la conversación y no se sustituye por respuestas prefabricadas.
+- La lógica de llamadas entrantes se mantiene separada.
+
+No cambia la base de datos ni las cuentas. No volver a ejecutar schema.sql.
+
+INTEGRACIÓN:
+1. Reemplazar el archivo index.html de la raíz del repositorio GitHub SIMULA-TA por el archivo incluido en este paquete.
+2. Confirmar el cambio en la rama main.
+3. Render publicará automáticamente el nuevo index.html.
+4. Abrir la URL de Render con Ctrl+F5.
+
+La Edge Function simulata-ai de Supabase se ha actualizado por separado a la versión 4 y ya contiene instrucciones diferenciadas para llamadas entrantes y salientes.
