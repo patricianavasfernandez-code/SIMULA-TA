@@ -87,13 +87,27 @@ tr:last-child td{border-bottom:0}
 .notice{padding:12px 14px;border-radius:12px;background:#fff8e5;border:1px solid #f3dfa8;color:#79591a;font-size:12px}
 .muted{color:var(--muted)}.smalltext{font-size:11px;color:var(--muted)}
 hr{border:0;border-top:1px solid #e8ebf3;margin:15px 0}
-.chat-grid{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:15px;align-items:start}
-.persona-card{background:linear-gradient(160deg,#302b75,#5955d7 56%,#10a79b);color:white;border-radius:18px;padding:18px;box-shadow:0 12px 30px #373b8544}
-.persona-card .avatar{width:58px;height:58px;border:2px solid #ffffff65;background:#ffffff23;font-size:19px}
-.persona-card h3{color:white;font-size:20px;margin:11px 0 3px}
-.persona-card p{font-size:12px;color:#e8eaff;margin:4px 0;line-height:1.5}
-.persona-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.persona-meta span{font-size:10px;background:#ffffff22;border:1px solid #ffffff36;border-radius:20px;padding:5px 8px}
+.chat-grid{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:15px;align-items:start}
+.patient-file-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:var(--shadow);position:sticky;top:12px;max-height:calc(100vh - 100px);overflow:auto;min-width:0}
+.patient-file-head{display:flex;align-items:center;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.patient-file-head .avatar{width:48px;height:48px;border-radius:14px;font-size:17px}
+.patient-file-head h3{margin:0;color:#292653;font-size:17px}
+.patient-file-head p{margin:2px 0 0;color:var(--muted);font-size:11px}
+.patient-file-summary{font-size:12px;line-height:1.45;color:#45516b;background:#f4f5ff;border-radius:10px;padding:10px;margin:10px 0}
+.file-section{padding:10px 0;border-top:1px solid #edf0f6}
+.file-section h4{font-size:11px;letter-spacing:.35px;text-transform:uppercase;color:#514e9f;margin:0 0 7px}
+.file-detail{font-size:11px;line-height:1.45;color:#46516a;margin:5px 0;overflow-wrap:anywhere}
+.file-detail b{color:#28324a}
+.file-call{padding:9px;margin:7px 0;background:#f7f8fc;border:1px solid #e8ebf3;border-radius:10px}
+.file-call-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10px;color:#5e6680;flex-wrap:wrap}
+.file-call strong{display:block;font-size:11px;color:#292653;margin:5px 0 2px}
+.file-call p{font-size:10px;line-height:1.4;color:#566179;margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.file-call .file-dialogue{padding-left:7px;border-left:2px solid #c8c9ef}
+.file-empty{font-size:11px;color:var(--muted);font-style:italic;padding:7px 0}
+.file-current-reason{font-size:11px;line-height:1.45;color:#755014;background:#fff5df;border:1px solid #f1dfb3;border-radius:10px;padding:9px;margin-top:10px}
+.file-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.persona-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.persona-meta span{font-size:10px;background:#eef0ff;color:#55548a;border:1px solid #e0e2f6;border-radius:20px;padding:4px 7px}
 .call-console{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .call-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(90deg,#f0efff,#e5f8f4);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .chatlog{height:390px;overflow:auto;padding:17px;background:radial-gradient(circle at 95% 5%,#e9f8f5 0,transparent 28%),#fafbff}
@@ -120,7 +134,7 @@ hr{border:0;border-top:1px solid #e8ebf3;margin:15px 0}
 .date-chip{background:#eeefff;color:#4e4aaf;border-radius:11px;padding:7px;text-align:center;min-width:58px;font-weight:800;font-size:11px}
 .kpi-small{font-size:11px;color:var(--muted)}
 footer{font-size:11px;color:#8792a6;text-align:center;padding:17px}
-@media(max-width:1050px){.layout{grid-template-columns:210px 1fr}.chat-grid{grid-template-columns:1fr}.persona-card{display:grid;grid-template-columns:auto 1fr;align-items:center}.persona-card h3{margin:0}.persona-card .persona-meta{grid-column:1/-1}}
+@media(max-width:1050px){.layout{grid-template-columns:210px 1fr}.chat-grid{grid-template-columns:1fr}.patient-file-card{position:static;max-height:none;display:block}.patient-file-head{align-items:center}}
 @media(max-width:780px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow-x:auto;padding:8px;gap:4px}.nav-label,.nav-footer{display:none}.navbtn{white-space:nowrap;width:auto;flex-shrink:0;padding:9px 12px}.stats{grid-template-columns:repeat(2,1fr)}main{padding:14px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.criteria{grid-template-columns:1fr}.topbar{padding:12px}.chatlog{height:330px}}
 @media(max-width:470px){.grid3{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:24px}.login-card{padding:24px}}
 
@@ -234,7 +248,8 @@ footer{font-size:11px;color:#8792a6;text-align:center;padding:17px}
       <div class="fieldrow"><div><label>Medicación / alergias (si procede)</label><textarea name="medication"></textarea></div><div><label>Necesidades de comunicación o apoyo</label><textarea name="support"></textarea></div></div>
       <div class="fieldrow"><div><label>Grado de dependencia (ficticio)</label><select name="dependencyDegree"><option>No consta / no reconocido</option><option>Grado I</option><option>Grado II</option><option>Grado III</option><option>En valoración</option></select></div><div><label>Situación de protección social</label><textarea name="socialProtection" placeholder="Servicios Sociales de referencia, valoración, apoyos y recursos... "></textarea></div></div>
       <div class="fieldrow"><div><label>Recursos y prestaciones de apoyo</label><textarea name="socialResources" placeholder="Ayuda a domicilio, centro de día, comida a domicilio, apoyo comunitario..."></textarea></div><div><label>Factores de riesgo o vulnerabilidad</label><textarea name="riskFactors" placeholder="Soledad no deseada, riesgo de caídas, barreras, falta de red, etc."></textarea></div></div>
-      <div class="fieldrow"><div><label>Preferencias y aspectos relevantes de protección</label><textarea name="protectionNotes" placeholder="Preferencias de atención, persona autorizada, apoyos para la toma de decisiones..."></textarea></div><div><label>Plan o pautas de actuación registradas</label><textarea name="carePlan" placeholder="Indicaciones ficticias y coordinaciones previstas; no incluir consejos médicos nuevos."></textarea></div></div>
+      <div class="fieldrow"><div><label>Gustos, intereses y rutinas</label><textarea name="interests" placeholder="Aficiones, actividades que disfruta, horarios y rutinas importantes para la persona..."></textarea></div><div><label>Preferencias y aspectos relevantes de protección</label><textarea name="protectionNotes" placeholder="Cómo prefiere que la atiendan, apoyos para decidir, límites y aspectos que desea respetar..."></textarea></div></div>
+      <div class="fieldrow"><div><label>Plan o pautas de actuación registradas</label><textarea name="carePlan" placeholder="Indicaciones ficticias y coordinaciones previstas; no incluir consejos médicos nuevos."></textarea></div></div>
       <hr><h3>🏠 Vivienda y dispositivos</h3>
       <div class="fieldrow"><div><label>Características de la vivienda</label><textarea name="home" placeholder="Tipo de vivienda, plantas, ascensor, barreras, riesgos..."></textarea></div><div><label>Dispositivos instalados</label><textarea name="devices" placeholder="Terminal, medalla, reloj, detectores..."></textarea></div></div>
       <div class="fieldrow"><div><label>Perfil general</label><select name="segment"><option value="solo">Vive sola/o</option><option value="apoyos">Apoyos en domicilio</option><option value="movilidad">Movilidad reducida</option><option value="cuidadora">Persona cuidadora</option><option value="autonomia">Autonomía y toma de decisiones</option><option value="tecnologia">Uso de tecnología</option></select></div><div><label>Descripción breve del expediente *</label><textarea name="summary" required placeholder="Describe brevemente su situación cotidiana y apoyos."></textarea></div></div>
@@ -270,13 +285,20 @@ footer{font-size:11px;color:#8792a6;text-align:center;padding:17px}
     <div class="notice" style="margin-bottom:14px;background:linear-gradient(100deg,#fff4d9,#fff0ed);border-color:#f1d49d;color:#76511b"><b>⚠️ Aviso para el alumnado: para mantener una conversación fluida debes seguir el protocolo.</b><br>Preséntate, escucha sin interrumpir, pregunta para comprender qué ocurre, recoge los datos necesarios, valora la seguridad, activa los recursos adecuados, confirma que la persona ha entendido, acuerda el seguimiento y registra la intervención. No se trata de decir palabras sueltas ni de adivinar el motivo: cada pregunta debe tener sentido según lo que la persona va contando. Si la persona responde algo inesperado, adapta la siguiente pregunta y continúa el protocolo sin repetir frases mecánicamente. Si saltas pasos o no escuchas sus respuestas, la conversación puede bloquearse y la evaluación señalará actuaciones KO.</div>
     <div class="panel"><div class="mode-panel"><div><label>Modalidad de la actividad</label><select id="trainingMode"><option value="guided">Práctica guiada · ver protocolo y objetivos</option><option value="assessment">Evaluación individual · protocolo oculto</option></select></div><div><label>Alumno/a teleoperador/a</label><input id="simOperator" readonly></div><div><label>Asistencia conversacional</label><div class="notice" id="aiStatus" style="margin:0">Asistente IA: pendiente de conexión. Se usará el modo de simulación de respaldo.</div></div></div><div class="actions"><button class="btn primary" onclick="startRandomCall()">☎ Recibir llamada entrante aleatoria</button><button class="btn teal" onclick="startOutgoingCall()">↗ Realizar llamada saliente</button><button class="btn ghost" onclick="resetConversation()">Limpiar conversación</button></div><p class="smalltext">Las llamadas entrantes y salientes tienen recorridos diferentes. En las entrantes, la persona usuaria inicia la llamada y explica progresivamente qué necesita. En las salientes, el alumno inicia la conversación, la persona usuaria contesta y el motivo se toma del tipo y objetivo de la agenda o de un caso saliente específico.</p></div>
     <div id="callArea" class="chat-grid hidden">
-     <div class="persona-card"><div class="avatar" id="personaAvatar">FE</div><div><h3 id="personaName">Persona usuaria</h3><p id="personaSummary"></p><div class="persona-meta"><span id="personaAge"></span><span>Domicilio particular</span></div></div><div class="persona-meta"><span>Persona usuaria ficticia</span><span>Motivo por descubrir</span></div></div>
+     <aside class="patient-file-card" id="patientFileCard" aria-label="Expediente breve de la persona usuaria">
+      <div class="patient-file-head"><div class="avatar" id="personaAvatar">FE</div><div><h3 id="personaName">Persona usuaria</h3><p><span id="personaAge"></span> · Expediente de simulación</p></div></div>
+      <div class="patient-file-summary" id="fileSummary">Resumen del expediente.</div>
+      <div id="fileCurrentReason"></div>
+      <div id="patientFileDetails"></div>
+      <div class="file-section"><h4>☎ Últimas llamadas y conversaciones</h4><div id="patientFileHistory"><div class="file-empty">No hay llamadas anteriores registradas.</div></div></div>
+      <div class="file-actions"><button class="btn ghost small" type="button" onclick="viewProfile(activeProfile?.id)">Ver expediente completo</button></div>
+     </aside>
      <div>
       <div class="call-console">
        <div class="call-head"><div><b id="chatTitle">Llamada entrante</b><div class="smalltext" id="chatSub">Motivo por descubrir · conversación simulada</div></div><div class="actions" style="margin:0"><button class="btn ghost small" id="speakToggle" onclick="toggleSpeech()">🔊 Voz activada</button><button class="btn coral small" onclick="endCall()">Finalizar</button></div></div>
        <div id="chatLog" class="chatlog"><div class="msg system">Selecciona un perfil e inicia la llamada.</div></div>
        <div class="chat-tools">
-        <div class="chat-input-row"><textarea id="chatInput" placeholder="Escribe lo que dirías a la persona usuaria…" onkeydown="chatKey(event)"></textarea><button class="btn primary" onclick="sendText()">Enviar ➤</button></div>
+        <div class="chat-input-row"><textarea id="chatInput" placeholder="Escribe lo que dirías a la persona usuaria…" onkeydown="chatKey(event)"></textarea><button class="btn primary" id="chatSendBtn" onclick="sendText()">Enviar ➤</button></div>
         <div class="voice-tools"><button class="btn teal small" id="micBtn" onclick="toggleMic()">🎙 Hablar</button><button class="btn ghost small" onclick="repeatLast()">🔁 Repetir respuesta</button><span id="micStatus" class="mic-status">También puedes dictar tu intervención con el micrófono.</span></div>
        </div>
       </div>
@@ -581,13 +603,73 @@ function pickOutgoingScenario(agendaItem=null){
 }
 
 function pickScenario(){let ss=SCENARIOS.filter(x=>x.key!==lastScenarioKey);let sc=ss[Math.floor(Math.random()*ss.length)]||SCENARIOS[0];lastScenarioKey=sc.key;return sc}
+function callTimestamp(c){
+ const d=c?.createdAt?new Date(c.createdAt):(c?.id?new Date(Number(c.id)):null);
+ if(d&&!Number.isNaN(d.getTime()))return d;
+ const parsed=c?.date?new Date(c.date):null;
+ return parsed&&!Number.isNaN(parsed.getTime())?parsed:null;
+}
+function compactText(value,max=210){const t=String(value??"").replace(/\s+/g," ").trim();return t.length>max?t.slice(0,max-1)+"…":t;}
+function renderPatientFile(p=activeProfile,direction=activeDirection,agendaItem=activeAgendaItem,scenario=activeScenario){
+ if(!p||!$("patientFileDetails"))return;
+ const x=p.extra||{};
+ $("fileSummary").textContent=p.summary||"No hay resumen general consignado.";
+ const medication=String(x.medication||"").trim();
+ let health=String(p.health||"").trim();
+ if(medication&&health.includes(medication))health=health.replace(medication,"").replace(/^\s*[·,;]\s*|\s*[·,;]\s*$/g,"").trim();
+ const living=x.living||"No consta";
+ const sections=[
+  ["Salud y medicación",[
+   ["Situación de salud",health],
+   ["Medicación / alergias",medication]
+  ]],
+  ["Vida cotidiana y autonomía",[
+   ["Convivencia",living],
+   ["Movilidad",x.mobility],
+   ["Vivienda",p.home]
+  ]],
+  ["Gustos, preferencias y apoyos",[
+   ["Gustos e intereses",x.interests||x.preferences],
+   ["Preferencias de atención",x.protectionNotes],
+   ["Comunicación y apoyos",x.support]
+  ]],
+  ["Dispositivos y red de apoyo",[
+   ["Dispositivos",x.devices],
+   ["Contacto",[x.contactName,x.contactRelation].filter(Boolean).join(" · ")||p.contact],
+   ["Pautas / seguimiento",x.carePlan]
+  ]]
+ ];
+ $("patientFileDetails").innerHTML=sections.map(([title,fields])=>{
+  const content=fields.filter(([,v])=>String(v||"").trim()).map(([label,value])=>`<div class="file-detail"><b>${esc(label)}:</b> ${esc(compactText(value,260))}</div>`).join("");
+  return content?`<div class="file-section"><h4>${esc(title)}</h4>${content}</div>`:"";
+ }).join("");
+ const currentReason=$("fileCurrentReason");
+ if(direction==="Saliente"&&agendaItem&&activeTrainingMode!=="assessment"){
+  currentReason.innerHTML=`<div class="file-current-reason"><b>Motivo de la llamada programada</b><br>${esc(agendaItem.type||"Seguimiento")} · ${esc(agendaItem.reason||"Motivo no detallado")}</div>`;
+ }else if(direction==="Entrante"){
+  currentReason.innerHTML='<div class="file-current-reason">La persona ha contactado con el servicio. El motivo actual debe descubrirse durante la conversación.</div>';
+ }else{
+  currentReason.innerHTML="";
+ }
+ const previous=calls.filter(c=>Number(c.profileId)===Number(p.id)).sort((a,b)=>(callTimestamp(b)?.getTime()||Number(b.id)||0)-(callTimestamp(a)?.getTime()||Number(a.id)||0)).slice(0,3);
+ $("patientFileHistory").innerHTML=previous.length?previous.map(c=>{
+  const date=callTimestamp(c);
+  const agendaRecord=agenda.find(a=>Number(a.id)===Number(c.agendaId));
+  const reason=c.agendaReason||agendaRecord?.reason||c.protocol||"Motivo no consignado";
+  const transcript=(c.transcript||[]).filter(m=>m.who==="student"||m.who==="persona").slice(-4);
+  const dialogue=transcript.length?transcript.map(m=>`<p><b>${m.who==="student"?"Profesional":"Persona"}:</b> ${esc(compactText(m.text,125))}</p>`).join(""):'<p>No hay fragmento de conversación guardado.</p>';
+  const status=c.teacherReview?.result||c.result||"Pendiente";
+  return `<article class="file-call"><div class="file-call-head"><span>${esc(date?date.toLocaleDateString("es-ES"):(c.date||"Fecha no disponible"))} · ${esc(c.direction||"Llamada")}</span><span>${esc(status)}</span></div><strong>${esc(c.agendaType||c.protocol||"Llamada registrada")}</strong><p><b>Motivo:</b> ${esc(compactText(reason,175))}</p><div class="file-dialogue">${dialogue}</div></article>`;
+ }).join(""):'<div class="file-empty">Todavía no hay conversaciones anteriores guardadas para esta persona.</div>';
+}
+
 function prepareCall(p,sc,direction,agendaItem=null){
  stopMic();activeProfile=p;activeScenario=sc;activeDirection=direction;activeAgendaItem=agendaItem;lastProfileId=p.id;transcript=[];callRunning=true;aiAvailable=true;activeCallStartedAt=Date.now();
  activeTrainingMode=$("trainingMode")?.value||"guided";$("trainingMode").disabled=true;
  $("callArea").classList.remove("hidden");$("noCall").classList.add("hidden");$("chatLog").innerHTML="";$("scoreResult").classList.add("hidden");
  $("chatTitle").textContent="Llamada "+(direction==="Entrante"?"entrante":"saliente")+" · "+Math.floor(1000+Math.random()*9000);
  $("chatSub").textContent=activeTrainingMode==="guided"?((direction==="Entrante"?"Llamada entrante":"Llamada saliente")+" · "+sc.title):((direction==="Entrante"?"La persona usuaria contacta con el centro":"Seguimiento iniciado por el centro")+" · situación no comunicada");
- $("personaName").textContent=p.name;$("personaSummary").textContent=p.summary;$("personaAge").textContent=p.age+" años";$("personaAvatar").textContent=p.initials;
+ $("personaName").textContent=p.name;$("personaAge").textContent=p.age+" años";$("personaAvatar").textContent=p.initials;$("chatInput").disabled=false;$("chatSendBtn").disabled=false;renderPatientFile(p,direction,agendaItem,sc);
  $("guidedProtocolHeading").classList.toggle("hidden",activeTrainingMode!=="guided");$("assessmentProtocolNotice").classList.toggle("hidden",activeTrainingMode!=="assessment");$("liveCriteria").classList.toggle("hidden",activeTrainingMode!=="guided");
  $("liveCriteria").innerHTML=activeTrainingMode==="guided"?sc.criteria.map((c,i)=>`<div class="criterion"><span class="mark">${i+1}.</span><span>${esc(c[0])}</span></div>`).join(""):"";
  $("liveProgress").textContent=activeTrainingMode==="guided"?"Objetivos de aprendizaje":"Evaluación en curso · criterios ocultos";
@@ -614,8 +696,9 @@ function replyFor(p,text){let intent=detectIntent(text),a=activeScenario.answers
 async function requestPersonaReply(){
  if(!callRunning||!activeProfile||!activeScenario)return;
  if(!supabaseClient){
-  $("aiStatus").textContent="Asistente IA no disponible: no hay conexión con Supabase.";
-  addMessage("system","La llamada se pausa porque no se puede conectar con la IA. No se mostrarán respuestas prefabricadas.");
+  aiAvailable=false;$("aiStatus").textContent="Asistente IA no disponible: no hay conexión con Supabase.";
+  $("chatInput").disabled=true;$("chatSendBtn").disabled=true;
+  addMessage("system","La llamada se pausa porque no se puede conectar con la IA. No se mostrarán respuestas prefabricadas. Finaliza la llamada para guardar el diálogo y revisarlo.");
   return;
  }
  $("aiStatus").textContent="Consultando a la persona usuaria…";
@@ -636,11 +719,13 @@ async function requestPersonaReply(){
   updateLiveScore();
  }catch(err){
   const detail=String(err?.message||err||"Error desconocido");
+  aiAvailable=false;
   $("aiStatus").textContent="Error de respuesta de IA: "+detail;
-  addMessage("system","No se ha recibido respuesta de Gemini. La simulación se detiene aquí para no sustituir a la persona usuaria por frases automáticas. Revisa el estado de la IA antes de continuar o finaliza la llamada para revisión docente.");
+  $("chatInput").disabled=true;$("chatSendBtn").disabled=true;
+  addMessage("system","No se ha recibido respuesta de Gemini. La conversación queda bloqueada para evitar que se registren intervenciones sin respuesta. Finaliza la llamada para guardar el diálogo y dejarlo pendiente de revisión docente.");
  }
 }
-function sendText(){if(!callRunning||!activeProfile){alert("Primero inicia una llamada entrante o saliente.");return}let v=$("chatInput").value.trim();if(!v)return;$("chatInput").value="";addMessage("student",v);updateLiveScore();requestPersonaReply()}
+function sendText(){if(!callRunning||!activeProfile){alert("Primero inicia una llamada entrante o saliente.");return}if(!aiAvailable){alert("La conversación está detenida porque la IA no ha respondido. Finaliza la llamada para guardarla y revisarla.");return}let v=$("chatInput").value.trim();if(!v)return;$("chatInput").value="";addMessage("student",v);updateLiveScore();requestPersonaReply()}
 function chatKey(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendText()}}
 function repeatLast(){if(lastPersonaText)speak(lastPersonaText)}
 function toggleSpeech(){speechOn=!speechOn;$("speakToggle").textContent=speechOn?"🔊 Voz activada":"🔇 Voz desactivada";if(!speechOn&&speechSynthesis)speechSynthesis.cancel()}
@@ -676,8 +761,8 @@ async function endCall(){
   score={results:diagnostic,done:0,total:diagnostic.length,score:null,result:"Pendiente de revisión",critical:[],overallFeedback:"No se ha podido completar la evaluación semántica de IA. No se asigna nota automática. La profesora debe revisar el diálogo y valorar cada criterio.",strengths:[],improvements:[],grade:null,mode:"Pendiente de revisión docente",aiEvaluated:false,error:String(err.message||err)};
  }
  const missing=score.results.filter(x=>!x.pass);
- const obj={id:Date.now(),date:new Date().toLocaleString("es-ES"),operator:current.name,username:current.username,createdBy:current.id,profile:activeProfile.name,profileId:activeProfile.id,protocol:activeScenario.title,scenarioKey:activeScenario.key,direction:activeDirection,trainingMode:activeTrainingMode,raTags:relatedRAs(activeDirection),result:score.result,score:score.score,grade:score.grade,missing:missing.map(x=>x.label),criteria:score.results,critical:score.critical||[],overallFeedback:score.overallFeedback||"",strengths:score.strengths||[],improvements:score.improvements||[],evaluationMode:score.mode,aiEvaluated,agendaId:activeAgendaItem?.id||null,durationSeconds:activeCallStartedAt?Math.max(0,Math.round((Date.now()-activeCallStartedAt)/1000)):null,transcript:transcript.slice()};
- calls.push(obj);persist();let saved=false;try{saved=await saveCallShared(obj)}catch(err){console.error(err)}
+ const obj={id:Date.now(),date:new Date().toLocaleString("es-ES"),operator:current.name,username:current.username,createdBy:current.id,profile:activeProfile.name,profileId:activeProfile.id,protocol:activeScenario.title,scenarioKey:activeScenario.key,agendaType:activeAgendaItem?.type||activeScenario.agendaType||"",agendaReason:activeAgendaItem?.reason||activeScenario.agendaReason||"",direction:activeDirection,trainingMode:activeTrainingMode,raTags:relatedRAs(activeDirection),result:score.result,score:score.score,grade:score.grade,missing:missing.map(x=>x.label),criteria:score.results,critical:score.critical||[],overallFeedback:score.overallFeedback||"",strengths:score.strengths||[],improvements:score.improvements||[],evaluationMode:score.mode,aiEvaluated,agendaId:activeAgendaItem?.id||null,durationSeconds:activeCallStartedAt?Math.max(0,Math.round((Date.now()-activeCallStartedAt)/1000)):null,transcript:transcript.slice()};
+ calls.push(obj);persist();renderPatientFile(activeProfile,activeDirection,activeAgendaItem,activeScenario);let saved=false;try{saved=await saveCallShared(obj)}catch(err){console.error(err)}
  const statusLabel=aiEvaluated?(score.result==="OK"?"PROPUESTA IA · OK":"PROPUESTA IA · KO"):"PENDIENTE DE REVISIÓN DOCENTE";
  const gradeLabel=aiEvaluated?`${score.score}% · ${Number(score.grade).toFixed(1)}/10 (provisional)`:"Sin calificación automática";
  const criteriaHtml=score.results.map(c=>`<div class="criterion ${aiEvaluated?(c.pass?"pass":"fail"):""}"><span class="mark">${aiEvaluated?(c.pass?"✓":"✕"):"…"}</span><span><b>${esc(c.label)}</b>${aiEvaluated?`<div class="evidence"><b>Evidencia:</b> ${esc(c.evidence||"No se ha registrado una evidencia concreta.")}<br><b>Feedback:</b> ${esc(c.feedback||"")}</div>`:`<div class="evidence">Pendiente de valoración de la profesora.</div>`}</span></div>`).join("");
@@ -695,7 +780,7 @@ function repeatSameScenario(){
 function resetConversation(){stopMic();callRunning=false;activeScenario=null;activeProfile=null;activeAgendaItem=null;transcript=[];$("trainingMode").disabled=false;$("callArea").classList.add("hidden");$("noCall").classList.remove("hidden");$("chatLog").innerHTML='<div class="msg system">Pulsa «Recibir llamada entrante aleatoria» para iniciar otro caso.</div>';$("scoreResult").classList.add("hidden");}
 function saveProfiles(){extraProfiles=profiles.filter(p=>p.custom);profileStatuses=Object.fromEntries(profiles.filter(p=>(p.status||"Activo")!=="Activo").map(p=>[p.id,p.status]));refreshStats()}
 function profileField(label,value){return `<div class="modal-field"><b>${esc(label)}</b><span>${esc(value||"No consta")}</span></div>`}
-function viewProfile(id){let p=profiles.find(x=>x.id===id);if(!p)return;let x=p.extra||{};$("profileModalTitle").textContent=p.name+", "+p.age+" años";$("profileModalContent").innerHTML=`<p>${esc(p.summary||"")}</p><div class="modal-grid">${profileField("Teléfono",x.phone)}${profileField("Dirección",x.address)}${profileField("Localidad",x.town)}${profileField("Convivencia",x.living)}${profileField("Datos de salud",p.health)}${profileField("Movilidad y autonomía",x.mobility)}${profileField("Medicación y alergias (dato ficticio)",x.medication)}${profileField("Comunicación y apoyos",x.support)}${profileField("Persona de contacto",[x.contactName,x.contactRelation].filter(Boolean).join(" · ")||p.contact)}${profileField("Teléfono de contacto",x.contactPhone)}${profileField("Segundo contacto",[x.contact2Name,x.contact2Relation].filter(Boolean).join(" · "))}${profileField("Teléfono segundo contacto",x.contact2Phone)}${profileField("Observaciones de contacto",x.contactNotes)}${profileField("Características de vivienda",p.home)}${profileField("Dispositivos instalados",x.devices)}${profileField("Grado de dependencia",x.dependencyDegree)}${profileField("Protección social",x.socialProtection)}${profileField("Recursos y prestaciones",x.socialResources)}${profileField("Factores de riesgo y vulnerabilidad",x.riskFactors)}${profileField("Preferencias y protección",x.protectionNotes)}${profileField("Plan o pautas registradas",x.carePlan)}${profileField("Alta registrada por",x.createdByName||p.createdBy||"Perfil inicial")}${profileField("Estado del expediente",p.status||"Activo")}</div><p class="smalltext" style="margin-top:12px">Expediente ficticio para formación. No incorporar datos identificativos ni sanitarios reales.</p>`;$("profileModal").classList.add("open")}
+function viewProfile(id){let p=profiles.find(x=>x.id===id);if(!p)return;let x=p.extra||{};$("profileModalTitle").textContent=p.name+", "+p.age+" años";$("profileModalContent").innerHTML=`<p>${esc(p.summary||"")}</p><div class="modal-grid">${profileField("Teléfono",x.phone)}${profileField("Dirección",x.address)}${profileField("Localidad",x.town)}${profileField("Convivencia",x.living)}${profileField("Datos de salud",p.health)}${profileField("Movilidad y autonomía",x.mobility)}${profileField("Medicación y alergias (dato ficticio)",x.medication)}${profileField("Comunicación y apoyos",x.support)}${profileField("Persona de contacto",[x.contactName,x.contactRelation].filter(Boolean).join(" · ")||p.contact)}${profileField("Teléfono de contacto",x.contactPhone)}${profileField("Segundo contacto",[x.contact2Name,x.contact2Relation].filter(Boolean).join(" · "))}${profileField("Teléfono segundo contacto",x.contact2Phone)}${profileField("Observaciones de contacto",x.contactNotes)}${profileField("Características de vivienda",p.home)}${profileField("Dispositivos instalados",x.devices)}${profileField("Grado de dependencia",x.dependencyDegree)}${profileField("Protección social",x.socialProtection)}${profileField("Recursos y prestaciones",x.socialResources)}${profileField("Factores de riesgo y vulnerabilidad",x.riskFactors)}${profileField("Gustos e intereses",x.interests||x.preferences)}${profileField("Preferencias y protección",x.protectionNotes)}${profileField("Plan o pautas registradas",x.carePlan)}${profileField("Alta registrada por",x.createdByName||p.createdBy||"Perfil inicial")}${profileField("Estado del expediente",p.status||"Activo")}</div><p class="smalltext" style="margin-top:12px">Expediente ficticio para formación. No incorporar datos identificativos ni sanitarios reales.</p>`;$("profileModal").classList.add("open")}
 function closeProfileModal(){$("profileModal").classList.remove("open")}
 $("newProfileForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!current){alert("Inicia sesión para dar de alta una persona usuaria.");return;}
