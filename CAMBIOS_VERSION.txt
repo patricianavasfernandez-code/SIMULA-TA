@@ -1,0 +1,18 @@
+CAMBIOS PRINCIPALES DE ESTA VERSIÓN
+===================================
+1. Se añade una guía de aprendizaje con fases de intervención, tipos de llamadas y límites profesionales.
+2. Se incorpora el selector de modalidad: práctica guiada o evaluación individual.
+3. En evaluación se ocultan título del protocolo y criterios hasta finalizar.
+4. Se elimina la puntuación visible en tiempo real basada en palabras clave.
+5. La IA evalúa semánticamente cada criterio, exige evidencia de la transcripción y devuelve feedback individual.
+6. Si falla la IA, no se asigna una calificación automática: queda pendiente de revisión docente.
+7. Se incorpora repetición del mismo caso.
+8. La profesora puede modificar la valoración de cada criterio y asignar nota final de 0 a 10.
+9. Se muestran evidencias y feedback tanto en el resultado final como en el historial y el modal de transcripción.
+10. Se etiquetan evidencias asociadas a RA2, RA3 y RA4 sin afirmar que las llamadas acrediten RA1.
+11. Se actualizan las estadísticas administrativas para separar llamadas salientes y entrantes.
+12. Se corrige la política RLS de lectura de llamadas para que los estudiantes no vean las llamadas de otros compañeros.
+13. Se sustituye el identificador de modelo OpenAI incorrecto por integración segura del API de Gemini mediante una clave de servidor.
+
+14. Revisión técnica de autenticación: las Edge Functions extraen el JWT Bearer de cada petición y lo validan con auth.getUser(token), evitando depender de una sesión local inexistente en el servidor.
+15. Compatibilidad con variables actuales de Supabase: SUPABASE_PUBLISHABLE_KEYS y SUPABASE_SECRET_KEYS, manteniendo compatibilidad con secretos personalizados y claves heredadas.

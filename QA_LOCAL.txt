@@ -1,0 +1,12 @@
+PRUEBAS LOCALES REALIZADAS
+==========================
+1. Integridad del ZIP de origen: correcta.
+2. JavaScript inline de index.html: `node --check` correcto.
+3. TypeScript simulata-ai: `tsc --noEmit` con declaraciones de tipos del runtime Deno y módulo Supabase: correcto.
+4. TypeScript manage-student: `tsc --noEmit` con declaraciones de tipos del runtime Deno y módulo Supabase: correcto.
+5. Contrato frontend/backend: frontend usa actions persona/evaluate y espera la estructura que devuelve simulata-ai; frontend usa create/reset_password/set_active para manage-student.
+6. RLS de llamadas: el SELECT permite al alumno consultar solo llamadas propias y a la administradora consultar todas; INSERT restringido al usuario autenticado; UPDATE reservado a admin.
+
+NO REALIZADO
+============
+No se han ejecutado llamadas remotas a Gemini/Supabase ni pruebas de navegador contra la instancia real. La disponibilidad del modelo y la validez de GEMINI_API_KEY deben comprobarse en una invocación real después de desplegar.

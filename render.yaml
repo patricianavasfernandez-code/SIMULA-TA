@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: simula-ta
+    runtime: static
+    buildCommand: echo "SIMULA TA static site"
+    staticPublishPath: .
+    autoDeploy: true

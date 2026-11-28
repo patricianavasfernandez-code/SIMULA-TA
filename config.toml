@@ -1,0 +1,7 @@
+project_id = "zzxyskxyibaxxertinqu"
+
+[functions.simulata-ai]
+verify_jwt = true
+
+[functions.manage-student]
+verify_jwt = true

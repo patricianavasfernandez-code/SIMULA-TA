@@ -1,0 +1,35 @@
+SIMULA TA · INFORME DE REVISIÓN TÉCNICA
+======================================
+Fecha: 26/11/2026
+
+PRUEBAS ESTÁTICAS
+[OK] HTML IDs sin duplicados: 117 IDs, duplicados: []
+[OK] Referencias DOM literales: referencias dinámicas esperadas: []
+[OK] 20 perfiles iniciales: 20
+[OK] 17 escenarios: 17
+[OK] JWT en función IA: getUser(accessToken)
+[OK] JWT en función de administración: getUser(accessToken)
+[OK] Variables actuales de Supabase: mapas de claves presentes
+[OK] RLS en las cinco tablas: sentencias presentes
+[OK] Llamadas limitadas a propias o admin: política localizada
+[OK] Solo clave publishable en el frontend: config.js contiene clave sb_publishable; no aparece clave Gemini ni sb_secret
+
+CORRECCIÓN APLICADA
+- Las dos Edge Functions extraen el token Bearer de Authorization y validan el usuario con auth.getUser(accessToken).
+- Se añadió compatibilidad con SUPABASE_PUBLISHABLE_KEYS y SUPABASE_SECRET_KEYS, manteniendo claves heredadas y secretos SIMULATA_* como alternativa.
+- Se ha actualizado la guía de configuración para usar las variables actuales de Supabase.
+
+NO SE HA PODIDO VALIDAR EN PRODUCCIÓN
+- No se ha ejecutado el SQL en el proyecto Supabase remoto ni se ha comprobado el contenido real de sus secretos.
+- No se ha desplegado ninguna Edge Function ni la web.
+- No se ha realizado una llamada real a Gemini ni una prueba con dos cuentas autenticadas.
+- La prueba de navegador headless no pudo completarse en este entorno; la validación del frontend se limita a análisis estático y sintaxis JavaScript.
+
+LIMITACIONES FUNCIONALES DETECTADAS PARA UNA SIGUIENTE ITERACIÓN
+- En llamada saliente se toma cualquier escenario aleatorio, sin vincularlo al tipo y motivo del seguimiento de la agenda.
+- La modalidad de evaluación oculta el protocolo en pantalla, pero el catálogo de escenarios y sus rúbricas sigue en el JavaScript descargado al navegador; no debe tratarse como examen inviolable.
+- La propuesta de nota de IA asigna el mismo peso a todos los criterios de cada escenario. Las etiquetas RA2/RA3/RA4 orientan el seguimiento, pero no existe todavía una matriz completa de criterios de evaluación oficiales y ponderaciones de la programación.
+- La calificación académica final requiere revisión y registro manual de la profesora, como advierte la propia aplicación.
+
+DICTAMEN
+El ZIP es íntegro y el código principal supera las comprobaciones sintácticas. Se ha corregido un bloqueo de autenticación que afectaba a las dos funciones de servidor. Aun así, no se debe considerar validado para uso real con el alumnado hasta desplegarlo y ejecutar una prueba integral con las credenciales del proyecto.

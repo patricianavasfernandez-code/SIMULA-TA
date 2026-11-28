@@ -1,0 +1,20 @@
+SIMULA TA — PAQUETE PREPARADO PARA RENDER
+
+ESTRUCTURA
+- index.html y config.js: aplicación web estática.
+- supabase/: esquema y código fuente de las funciones de servidor.
+- render.yaml: definición de un sitio estático para Render, publicado desde la raíz.
+
+PUBLICACIÓN
+1. Sube el contenido de esta carpeta a la raíz del repositorio GitHub SIMULA-TA (rama main), conservando las carpetas.
+2. En Render, crea un Static Site conectado a ese repositorio y rama main. Build Command: echo \"SIMULA TA static site\". Publish Directory: .
+3. El sitio web se sirve desde Render; la base de datos y las Edge Functions continúan en Supabase.
+
+CONFIGURACIÓN Y SEGURIDAD
+- config.js solo contiene la URL de Supabase y la clave publishable, diseñada para usarse en navegador y protegida por RLS.
+- No se incluye GEMINI_API_KEY ni ninguna clave secret/service_role. No las añadas a archivos del frontend ni al repositorio.
+- No ejecutes schema.sql de nuevo sobre una base que ya contiene datos sin revisar y hacer copia de seguridad.
+- Este paquete no prueba el despliegue en producción ni una llamada real a Gemini.
+
+COMPROBACIÓN
+Tras desplegar, verifica acceso de profesora, alta de un alumno de prueba, una llamada entrante y otra saliente, guardado de historial y evaluación con Gemini antes de usarlo con el alumnado.
