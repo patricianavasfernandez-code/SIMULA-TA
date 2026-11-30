@@ -203,6 +203,7 @@ footer{font-size:11px;color:#8792a6;text-align:center;padding:17px}
    <button class="navbtn" data-view="agenda"><span class="ico">▦</span> Agenda de llamadas</button>
    <button class="navbtn" data-view="history"><span class="ico">▤</span> Historial y evaluación</button>
    <button class="navbtn" data-view="reports"><span class="ico">▧</span> Informes sociales</button>
+   <button class="navbtn" data-view="technical"><span class="ico">🛠</span> Incidencias técnicas</button>
    <div class="nav-label admin-only">Administración</div>
    <button class="navbtn admin-only" data-view="admin"><span class="ico">⚙</span> Panel administrador</button>
    <div class="nav-footer">Datos simulados para formación.<br>Uso exclusivo con identidades ficticias.</div>
@@ -334,10 +335,27 @@ footer{font-size:11px;color:#8792a6;text-align:center;padding:17px}
    </section>
 
    <section id="reports" class="page">
-    <div class="heading"><div><h2>Informes de seguimiento</h2><p>Informe didáctico revisable para Servicios Sociales.</p></div><span class="badge amber">Borrador</span></div>
-    <div class="panel"><div class="fieldrow"><div><label>Persona usuaria</label><select id="reportProfile" onchange="buildReport()"></select></div><div><label>Desde</label><input type="date" id="reportFrom" onchange="buildReport()"></div><div><label>Hasta</label><input type="date" id="reportTo" onchange="buildReport()"></div></div><div class="fieldrow"><div><label>Valoración docente/profesional</label><textarea id="reportValuation" oninput="buildReport()"></textarea></div><div><label>Propuesta de seguimiento</label><textarea id="reportProposal" oninput="buildReport()"></textarea></div></div><button class="btn primary" onclick="printReport()">Imprimir / Guardar como PDF</button></div>
+    <div class="heading"><div><h2>Informes sociales</h2><p>El alumnado puede preparar y guardar un informe PDF de seguimiento para revisarlo con la profesora.</p></div><span class="badge teal">Alumnado y docente</span></div>
+    <div class="guide-callout" style="margin-bottom:14px">Elige el perfil y el periodo, completa la valoración y la propuesta de seguimiento, y pulsa «Imprimir / Guardar como PDF». El informe usa los datos ficticios del simulador y debe revisarse antes de cualquier uso externo.</div>
+    <div class="panel"><div class="fieldrow"><div><label>Persona usuaria ficticia</label><select id="reportProfile" onchange="buildReport()"></select></div><div><label>Desde</label><input type="date" id="reportFrom" onchange="buildReport()"></div><div><label>Hasta</label><input type="date" id="reportTo" onchange="buildReport()"></div></div><div class="fieldrow"><div><label>Valoración docente/profesional</label><textarea id="reportValuation" oninput="buildReport()"></textarea></div><div><label>Propuesta de seguimiento</label><textarea id="reportProposal" oninput="buildReport()"></textarea></div></div><button class="btn primary" onclick="printReport()">Imprimir / Guardar como PDF</button></div>
     <div class="panel" id="reportPreview"><p class="muted">Selecciona un perfil.</p></div>
     <div class="notice">Los informes generados con casos de simulación no deben remitirse a Servicios Sociales reales. Para uso externo necesitarías datos reales autorizados, validación profesional y un sistema seguro.</div>
+   </section>
+
+   <section id="technical" class="page">
+    <div class="heading"><div><h2>Notificación de incidencia técnica</h2><p>Prepara un aviso independiente de las llamadas y los expedientes de las personas usuarias.</p></div><span class="badge teal">Parte técnico</span></div>
+    <div class="notice" style="margin-bottom:14px">El botón de correo abre un borrador dirigido a <b>patricianf@educastur.org</b>; no lo envía automáticamente. Revisa el contenido y pulsa «Enviar» en tu correo. No incluyas datos personales o de salud de personas usuarias, contraseñas ni claves.</div>
+    <div class="panel">
+     <h3>🛠 Datos de la incidencia</h3>
+     <div class="fieldrow"><div><label for="techComponent">Equipo o componente afectado</label><select id="techComponent" onchange="renderTechnicalIncidentPreview()"><option value="Terminal de teleasistencia">Terminal de teleasistencia</option><option value="Medalla o pulsador">Medalla o pulsador</option><option value="Reloj o dispositivo alternativo">Reloj o dispositivo alternativo</option><option value="Acceso o cuenta">Acceso o cuenta</option><option value="Aplicación o navegador">Aplicación o navegador</option><option value="Otro">Otro</option></select></div><div><label for="techImpact">Impacto</label><select id="techImpact" onchange="renderTechnicalIncidentPreview()"><option>Leve · permite continuar</option><option>Moderado · limita una función</option><option>Alto · impide continuar</option></select></div></div>
+     <label for="techIncidentTitle">Resumen</label><input id="techIncidentTitle" maxlength="120" placeholder="Ej.: el botón Enviar no responde" oninput="renderTechnicalIncidentPreview()">
+     <label for="techIncidentDescription">Qué ocurre</label><textarea id="techIncidentDescription" maxlength="1200" rows="4" placeholder="Describe el error y cuándo aparece, sin datos de personas usuarias." oninput="renderTechnicalIncidentPreview()"></textarea>
+     <label for="techIncidentSteps">Pasos para reproducirlo o comprobaciones realizadas</label><textarea id="techIncidentSteps" maxlength="800" rows="3" placeholder="1. Abrir… 2. Seleccionar… 3. El error aparece…" oninput="renderTechnicalIncidentPreview()"></textarea>
+     <div class="smalltext">El parte incluirá tu nombre de cuenta y la fecha para que puedan dar seguimiento.</div>
+     <div class="actions"><button class="btn primary" type="button" onclick="prepareTechnicalEmail()">✉ Preparar correo</button><button class="btn ghost" type="button" onclick="printTechnicalIncident()">Imprimir / Guardar parte como PDF</button></div>
+     <div id="techIncidentStatus" class="smalltext" role="status" aria-live="polite" style="margin-top:10px"></div>
+    </div>
+    <div class="panel" id="techIncidentPreview"><h3>Vista previa del parte</h3><p class="muted">Completa el resumen y la descripción para revisar la incidencia antes de enviarla.</p></div>
    </section>
 
    <section id="admin" class="page">
@@ -492,7 +510,7 @@ async function show(id){
  if(id==="admin"&&current?.role!=="admin")return;currentView=id;
  if(current&&supabaseClient){try{await loadSharedData();}catch(err){console.error(err);alert("No se han podido actualizar los datos compartidos: "+err.message);}}
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
- if($("studentProgressPanel"))$("studentProgressPanel").classList.toggle("hidden",current?.role!=="student");if(id==="profiles")renderProfiles();if(id==="alta")$("profileCreatedBy").value=current?.name||"";if(id==="baja")fillOffboarding();if(id==="agenda")fillAgenda();if(id==="history")renderHistory();if(id==="reports")fillReport();if(id==="admin"){renderAdmin();renderTeacherReviews();}if(id==="dashboard")renderStudentProgress();
+ if($("studentProgressPanel"))$("studentProgressPanel").classList.toggle("hidden",current?.role!=="student");if(id==="profiles")renderProfiles();if(id==="alta")$("profileCreatedBy").value=current?.name||"";if(id==="baja")fillOffboarding();if(id==="agenda")fillAgenda();if(id==="history")renderHistory();if(id==="reports")fillReport();if(id==="technical")renderTechnicalIncidentPreview();if(id==="admin"){renderAdmin();renderTeacherReviews();}if(id==="dashboard")renderStudentProgress();
 }
 document.querySelectorAll(".navbtn[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
 function logout(){stopMic();supabaseClient?.auth.signOut();current=null;callRunning=false;$("app").style.display="none";$("login").style.display="grid";$("loginPass").value="";$("loginUser").value="";$("loginError").classList.add("hidden");$("loginUser").focus();window.scrollTo(0,0)}
@@ -951,9 +969,42 @@ function viewCallTranscript(id){
  $("callTranscriptModal").classList.add("open");
 }
 function closeCallTranscript(){$("callTranscriptModal").classList.remove("open")}
+function appendReportCallNotes(){
+ const root=$("print-report");if(!root)return;
+ const profileId=Number($("reportProfile").value),from=$("reportFrom").value,to=$("reportTo").value;
+ const list=calls.filter(c=>c.profileId===profileId).filter(c=>{const d=new Date(c.id);return(!from||d>=new Date(from+"T00:00:00"))&&(!to||d<=new Date(to+"T23:59:59"));});
+ const rows=root.querySelectorAll("table tr");
+ list.forEach((call,index)=>{const cell=rows[index+1]?.cells?.[4],note=String(call.operatorNotes||"").trim();if(cell&&note)cell.textContent=note;});
+}
+const buildReportWithoutCallNotes=buildReport;
+buildReport=function(){buildReportWithoutCallNotes();appendReportCallNotes();};
 function fillReport(){let s=$("reportProfile");s.innerHTML=profiles.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");buildReport()}
 function buildReport(){if(!$("reportProfile"))return;let p=profiles.find(x=>x.id===Number($("reportProfile").value));if(!p)return;let from=$("reportFrom").value,to=$("reportTo").value;let list=calls.filter(c=>c.profileId===p.id).filter(c=>{let d=new Date(c.id);return(!from||d>=new Date(from+"T00:00:00"))&&(!to||d<=new Date(to+"T23:59:59"))});$("reportPreview").innerHTML=`<div id="print-report"><div style="border-bottom:3px solid #514ed6;padding-bottom:12px"><b style="color:#514ed6;letter-spacing:1px">SIMULA TA · CIFP CERDEÑO</b><h2>Informe de seguimiento (simulación)</h2><span class="smalltext">Generado: ${new Date().toLocaleDateString("es-ES")}</span></div><h3>1. Identificación del perfil</h3><p><b>${esc(p.name)}</b> · ${p.age} años<br>${esc(p.summary)}</p><h3>2. Contexto domiciliario y apoyos</h3><p>${esc(p.summary)}<br><b>Dirección:</b> ${esc(p.extra?.address||"No consta")} · ${esc(p.extra?.town||"")}<br><b>Convivencia:</b> ${esc(p.extra?.living||"No consta")}<br><b>Vivienda:</b> ${esc(p.home)}<br><b>Salud:</b> ${esc(p.health)}<br><b>Movilidad:</b> ${esc(p.extra?.mobility||"No consta")}<br><b>Apoyos:</b> ${esc(p.extra?.support||"No consta")}<br><b>Dispositivos:</b> ${esc(p.extra?.devices||"No consta")}<br><b>Persona de contacto:</b> ${esc(p.contact)} · ${esc(p.extra?.contactNotes||"")}<br><b>Protección social:</b> ${esc(p.extra?.socialProtection||"No consta")}<br><b>Recursos:</b> ${esc(p.extra?.socialResources||"No consta")}<br><b>Vulnerabilidad:</b> ${esc(p.extra?.riskFactors||"No consta")}<br><b>Preferencias:</b> ${esc(p.extra?.protectionNotes||"No consta")}</p><h3>3. Actuaciones registradas (${list.length})</h3>${list.length?`<table><tr><th>Fecha</th><th>Protocolo</th><th>Alumno/a</th><th>Resultado</th><th>Observaciones</th></tr>${list.map(c=>`<tr><td>${esc(c.date)}</td><td>${esc(c.protocol)}</td><td>${esc(c.operator)}</td><td>${c.result} (${c.score}%)</td><td>${esc(c.missing.join("; ")||"Actuaciones detectadas")}</td></tr>`).join("")}</table>`:"<p>No hay llamadas registradas para este perfil.</p>"}<h3>4. Valoración</h3><p>${esc($("reportValuation").value||"Pendiente de completar.")}</p><h3>5. Propuesta de seguimiento</h3><p>${esc($("reportProposal").value||"Pendiente de completar.")}</p><p class="smalltext">Documento de prácticas con persona y datos ficticios. No válido para remisión externa.</p></div>`}
 function printReport(){buildReport();let content=$("print-report");if(!content)return;let w=window.open("","_blank");if(!w){alert("Permite ventanas emergentes para generar el PDF.");return}w.document.write(`<html><head><title>Informe SIMULA TA</title><style>body{font:13px Arial;padding:30px;color:#28324a}h2{color:#29275d}h3{color:#514ed6;margin-top:22px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccd3e2;padding:7px;text-align:left;vertical-align:top}th{background:#eeefff}</style></head><body>${content.innerHTML}</body></html>`);w.document.close();w.print()}
+const TECHNICAL_EMAIL="patricianf@educastur.org";
+function technicalIncidentData(){
+ const title=$("techIncidentTitle").value.trim(),description=$("techIncidentDescription").value.trim();
+ if(!title||!description){alert("Completa el resumen y la descripción de la incidencia.");return null;}
+ return {date:new Date().toLocaleString("es-ES"),student:current?.name||"Alumno/a",username:current?.username||"",component:$("techComponent").value,impact:$("techImpact").value,title,description,steps:$("techIncidentSteps").value.trim()||"No se han indicado pasos adicionales."};
+}
+function technicalIncidentText(d){return ["INCIDENCIA TÉCNICA · SIMULA TA","Fecha: "+d.date,"Notificada por: "+d.student+(d.username?" ("+d.username+")":""),"Equipo o componente: "+d.component,"Impacto: "+d.impact,"Resumen: "+d.title,"Descripción: "+d.description,"Pasos o comprobaciones: "+d.steps].join("\n\n");}
+function renderTechnicalIncidentPreview(){
+ const target=$("techIncidentPreview");if(!target)return;
+ const d={date:new Date().toLocaleString("es-ES"),student:current?.name||"Alumno/a",username:current?.username||"",component:$("techComponent")?.value||"",impact:$("techImpact")?.value||"",title:$("techIncidentTitle")?.value.trim()||"",description:$("techIncidentDescription")?.value.trim()||"",steps:$("techIncidentSteps")?.value.trim()||"No se han indicado pasos adicionales."};
+ target.innerHTML="<h3>Vista previa del parte</h3>"+(d.title||d.description?"<p><b>Resumen:</b> "+esc(d.title||"Sin resumen")+"</p><p><b>Fecha y cuenta:</b> "+esc(d.date)+" · "+esc(d.student)+"</p><p><b>Componente e impacto:</b> "+esc(d.component)+" · "+esc(d.impact)+"</p><p><b>Descripción:</b><br>"+esc(d.description||"Sin descripción").replace(/\n/g,"<br>")+"</p><p><b>Pasos o comprobaciones:</b><br>"+esc(d.steps).replace(/\n/g,"<br>")+"</p>":"<p class=muted>Completa el resumen y la descripción para revisar la incidencia antes de enviarla.</p>");
+}
+function prepareTechnicalEmail(){
+ const d=technicalIncidentData();if(!d)return;
+ const subject="SIMULA TA · Incidencia técnica · "+d.component+" · "+d.impact;
+ const body=technicalIncidentText(d)+"\n\nEnviado desde el módulo de incidencias técnicas de SIMULA TA.";
+ $("techIncidentStatus").textContent="Se abrirá un borrador dirigido a "+TECHNICAL_EMAIL+". Comprueba el destinatario y el contenido y pulsa Enviar en tu correo.";
+ window.location.href="mailto:"+encodeURIComponent(TECHNICAL_EMAIL)+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
+function printTechnicalIncident(){
+ const d=technicalIncidentData();if(!d)return;
+ const w=window.open("","_blank");if(!w){$("techIncidentStatus").textContent="Permite las ventanas emergentes para imprimir o guardar el parte como PDF.";return;}
+ w.document.write("<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><title>Parte técnico SIMULA TA</title><style>body{font:14px Arial,sans-serif;color:#28324a;padding:32px;line-height:1.55}h1{color:#343064}b{color:#343064}.warn{margin-top:28px;padding:12px;background:#fff4dc;border-radius:8px;font-size:12px}</style></head><body><h1>Incidencia técnica · SIMULA TA</h1><p><b>Fecha:</b> "+esc(d.date)+"</p><p><b>Notificada por:</b> "+esc(d.student)+" ("+esc(d.username)+")</p><p><b>Equipo:</b> "+esc(d.component)+" · <b>Impacto:</b> "+esc(d.impact)+"</p><p><b>Resumen:</b> "+esc(d.title)+"</p><p><b>Descripción:</b><br>"+esc(d.description).replace(/\n/g,"<br>")+"</p><p><b>Pasos o comprobaciones:</b><br>"+esc(d.steps).replace(/\n/g,"<br>")+"</p><p class=\"warn\">Parte técnico generado desde el simulador formativo. No incluye datos de personas usuarias.</p><script>window.onload=()=>window.print()<\/script></body></html>");w.document.close();
+}
 function makePassword(n=14){let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";let a=new Uint32Array(n);crypto.getRandomValues(a);return Array.from(a,x=>chars[x%chars.length]).join("")}
 function makeUser(name){
  let base=(name||"alumna").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,".").replace(/^\./,"").replace(/\.$/,"")||"alumna";
