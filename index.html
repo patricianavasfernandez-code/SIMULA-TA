@@ -337,7 +337,7 @@ footer{font-size:11px;color:#8792a6;text-align:center;padding:17px}
    <section id="reports" class="page">
     <div class="heading"><div><h2>Informes sociales</h2><p>El alumnado puede preparar y guardar un informe PDF de seguimiento para revisarlo con la profesora.</p></div><span class="badge teal">Alumnado y docente</span></div>
     <div class="guide-callout" style="margin-bottom:14px">Elige el perfil y el periodo, completa la valoración y la propuesta de seguimiento, y pulsa «Imprimir / Guardar como PDF». El informe usa los datos ficticios del simulador y debe revisarse antes de cualquier uso externo.</div>
-    <div class="panel"><div class="fieldrow"><div><label>Persona usuaria ficticia</label><select id="reportProfile" onchange="buildReport()"></select></div><div><label>Desde</label><input type="date" id="reportFrom" onchange="buildReport()"></div><div><label>Hasta</label><input type="date" id="reportTo" onchange="buildReport()"></div></div><div class="fieldrow"><div><label>Valoración docente/profesional</label><textarea id="reportValuation" oninput="buildReport()"></textarea></div><div><label>Propuesta de seguimiento</label><textarea id="reportProposal" oninput="buildReport()"></textarea></div></div><button class="btn primary" onclick="printReport()">Imprimir / Guardar como PDF</button></div>
+    <div class="panel"><div class="fieldrow"><div><label>Persona usuaria ficticia</label><select id="reportProfile" onchange="buildReport()"></select></div><div><label>Desde</label><input type="date" id="reportFrom" onchange="buildReport()"></div><div><label>Hasta</label><input type="date" id="reportTo" onchange="buildReport()"></div></div><div class="fieldrow"><div><label>Valoración</label><textarea id="reportValuation" oninput="buildReport()"></textarea></div><div><label>Propuesta de seguimiento</label><textarea id="reportProposal" oninput="buildReport()"></textarea></div></div><button class="btn primary" onclick="printReport()">Imprimir / Guardar como PDF</button></div>
     <div class="panel" id="reportPreview"><p class="muted">Selecciona un perfil.</p></div>
     <div class="notice">Los informes generados con casos de simulación no deben remitirse a Servicios Sociales reales. Para uso externo necesitarías datos reales autorizados, validación profesional y un sistema seguro.</div>
    </section>
@@ -364,7 +364,7 @@ footer{font-size:11px;color:#8792a6;text-align:center;padding:17px}
     <div class="panel"><h3>＋ Generar acceso para alumno/a</h3><div class="fieldrow"><div><label>Nombre y apellidos</label><input id="newStudentName"></div><div><label>Nombre de usuario (opcional)</label><input id="newStudentUser"></div><div><label>Contraseña (opcional)</label><input id="newStudentPass"></div></div><div class="actions"><button class="btn teal" onclick="generateCredentials()">⚡ Generar credenciales</button><button class="btn primary" onclick="createStudent()">Crear cuenta</button></div><div id="credentialOutput" class="hidden"></div></div>
     <div class="panel"><h3>♙ Cuentas del alumnado</h3><p class="smalltext">Las fichas y agendas son compartidas. La profesora ve todas las llamadas y calificaciones; cada alumno ve su propio historial.</p><div class="tablewrap"><table><thead><tr><th>Alumno/a</th><th>Usuario</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
     <div class="panel"><h3>🔐 Cambiar contraseña de administradora</h3><div class="fieldrow"><div><label>Contraseña actual</label><input type="password" id="adminOldPass"></div><div><label>Nueva contraseña</label><input type="password" id="adminNewPass" placeholder="Mínimo 10 caracteres"></div><div><button class="btn primary" onclick="changeAdmin()">Guardar contraseña</button></div></div><p class="smalltext">El usuario administrador inicial es <b>admin</b>. La contraseña se gestiona en el servicio seguro de autenticación.</p><div id="adminPasswordResult" class="smalltext"></div></div>
-    <div class="panel"><h3>📊 Cuentas del alumnado</h3><p class="smalltext">Resumen de actividad guardada en la base de datos compartida. Los resultados se actualizan al iniciar sesión o abrir esta sección.</p><div class="tablewrap"><table><thead><tr><th>Alumno/a</th><th>Llamadas</th><th>RA2 salientes</th><th>RA3 entrantes</th><th>RA4 transversal</th><th>Revisadas</th><th>Media docente /10</th></tr></thead><tbody id="studentStats"></tbody></table></div></div>
+    <div class="panel"><h3>📊 Cuentas del alumnado</h3><p class="smalltext">Resumen de actividad guardada en la base de datos compartida. Los resultados se actualizan al iniciar sesión o abrir esta sección.</p><div class="actions"><button class="btn teal" type="button" onclick="downloadGradeCSV()">📥 Descargar calificaciones para Excel</button></div><div class="tablewrap"><table><thead><tr><th>Alumno/a</th><th>Llamadas</th><th>RA2 salientes</th><th>RA3 entrantes</th><th>RA4 transversal</th><th>Revisadas</th><th>Media docente /10</th></tr></thead><tbody id="studentStats"></tbody></table></div></div>
     <div class="panel"><h3>🧑‍🏫 Evaluación y revisión de la profesora</h3><p class="smalltext">Revisa la conversación completa, la valoración de la IA y el protocolo. Puedes revisar cada criterio, corregir la valoración, registrar una nota de 0 a 10 y aportar feedback. La calificación docente prevalece sobre la propuesta de la IA.</p><div id="teacherReviewList"></div><div id="teacherReviewEditor" class="hidden" style="margin-top:14px"></div></div>
    </section>
   </main>
@@ -926,6 +926,34 @@ function relatedRAs(direction){
 function effectiveGrade(call){
  const v=call?.teacherReview?.grade;
  return v===null||v===undefined||v===""?null:Number(v);
+}
+function downloadGradeCSV(){
+ if(!current||current.role!=="admin"){alert("La descarga de calificaciones está disponible solo para la profesora.");return;}
+ if(!calls.length){alert("Todavía no hay llamadas registradas para exportar.");return;}
+ const columns=["Fecha","Alumno/a","Usuario","Perfil ficticio","Tipo de llamada","Protocolo","Resultado","Calificación provisional IA (/10)","Resultado IA (%)","Calificación docente (/10)","Resultado docente","Estado de revisión","Feedback docente","Resultados de aprendizaje"];
+ const quote=value=>'"'+String(value??"").replace(/"/g,'""').replace(/[\r\n]+/g," ")+'"';
+ const decimal=value=>value===null||value===undefined||value===""?"":String(value).replace(".",",");
+ const rows=calls.slice().sort((a,b)=>Number(a.id)-Number(b.id)).map(c=>[
+  c.date||new Date(Number(c.id)).toLocaleString("es-ES"),
+  c.operator||c.username||"Alumno/a",
+  c.username||"",
+  c.profile||"",
+  c.direction||"Entrante",
+  c.protocol||"",
+  c.teacherReview?.result||c.result||"Pendiente",
+  c.grade,
+  c.score,
+  c.teacherReview?.grade,
+  c.teacherReview?.result||"",
+  c.teacherReview?"Revisada por la profesora":"Pendiente de revisión",
+  c.teacherReview?.feedback||"",
+  (c.raTags||relatedRAs(c.direction||"Entrante")).join(" / ")
+ ].map((value,index)=>index===7||index===9?decimal(value):value));
+ const csv="\uFEFF"+[columns,...rows].map(row=>row.map(quote).join(";")).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="simula-ta-calificaciones-"+new Date().toISOString().slice(0,10)+".csv";
+ document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function renderStudentProgress(){
  if(!current||current.role!=="student")return;
